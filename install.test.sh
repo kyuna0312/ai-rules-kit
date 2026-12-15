@@ -66,6 +66,50 @@ printf 'dependencies:\n  flutter:\n    sdk: flutter\n' > "$flutter/pubspec.yaml"
 bash "$kit/install.sh" "$flutter" >/dev/null
 has "$flutter/AGENTS.md" '| Test (must pass before "done") | `flutter test` |'
 
+check_stack() { # check_stack <folder> <test command> <allowed command prefix>
+  local dir="$tmp/$1"
+  bash "$kit/install.sh" "$dir" >/dev/null
+  has "$dir/AGENTS.md" "| Test (must pass before \"done\") | \`$2\` |"
+  lacks "$dir/AGENTS.md" 'pnpm'
+  jq empty "$dir/.claude/settings.json" || fail "$1: settings.json is not valid JSON after the rewrite"
+  has "$dir/.claude/settings.json" "\"Bash($3*)\""
+  lacks "$dir/.claude/settings.json" 'pnpm'
+}
+
+project yarn "$tmp/yarn/package.json" "$tmp/yarn/yarn.lock"
+check_stack yarn 'yarn test' 'yarn test'
+
+project bun "$tmp/bun/package.json" "$tmp/bun/bun.lock"
+check_stack bun 'bun run test' 'bun run test'
+
+project bun-binary-lock "$tmp/bun-binary-lock/package.json" "$tmp/bun-binary-lock/bun.lockb"
+check_stack bun-binary-lock 'bun run test' 'bun run test'
+
+project go "$tmp/go/go.mod"
+check_stack go 'go test ./...' 'go test'
+has "$tmp/go/AGENTS.md" '| Lint + format | `go vet ./... && gofmt -w .` |'
+
+project dart "$tmp/dart/pubspec.yaml"
+check_stack dart 'dart test' 'dart test'
+
+project python-requirements "$tmp/python-requirements/requirements.txt"
+check_stack python-requirements 'pytest' 'pytest'
+has "$tmp/python-requirements/AGENTS.md" '| Dev server | `<fill in>` |'
+
+project python-pyproject "$tmp/python-pyproject/pyproject.toml"
+check_stack python-pyproject 'pytest' 'pytest'
+
+# package.json is checked first, so it wins over another stack's marker file.
+project mixed "$tmp/mixed/package.json" "$tmp/mixed/Cargo.toml"
+check_stack mixed 'npm test' 'npm test'
+
+# No marker file: the kit's files are installed as they are, and the installer says so.
+project unknown
+report=$(bash "$kit/install.sh" "$tmp/unknown")   # captured first: grep -q would close the pipe mid-run
+case "$report" in *'No known stack detected'*) ;; *) fail "unknown stack was not reported" ;; esac
+cmp -s "$kit/AGENTS.md" "$tmp/unknown/AGENTS.md" || fail "unknown stack: AGENTS.md should be unchanged"
+cmp -s "$kit/.claude/settings.json" "$tmp/unknown/.claude/settings.json" || fail "unknown stack: settings.json should be unchanged"
+
 # A file the project already had is never rewritten, even when a stack is detected.
 kept="$tmp/kept"
 project kept "$kept/go.mod"
