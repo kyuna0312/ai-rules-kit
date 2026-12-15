@@ -25,8 +25,17 @@ Use subagents to keep the main context clean:
 `/plan <task>` · `/review` · `/fix-issue <n>` · `/precommit`
 
 ## Model choice
-- Default model for most work. Switch to the strongest model for architecture, tricky debugging, or security review.
-- Use the fastest/cheapest model for mechanical edits (renames, formatting, boilerplate).
+Pick by what a mistake would cost, not by which layer the code is in.
+
+| Work | Model | Why |
+|---|---|---|
+| Renames, formatting, boilerplate, search | `haiku` | Mechanical; a mistake shows at once |
+| Ordinary implementation: UI, endpoints, tests | `sonnet` | Most work lives here |
+| Research, planning, review | `opus` | A wrong plan makes all the work wrong |
+| Auth, payments, migrations, architecture, hard debugging | `opus`; `fable` when stuck | Mistakes are costly and hard to undo |
+
+- The reviewing model is never weaker than the one that wrote the code.
+- Use the aliases above, not version numbers, so the choice follows new releases. Subagents set theirs in the `model:` field of `.claude/agents/*.md`.
 
 ## Path-scoped rules (`.claude/rules/`)
 `frontend.md` and `backend.md` load only when a file matching their `paths:` frontmatter is in play. Put area-specific rules there, not in this file.
