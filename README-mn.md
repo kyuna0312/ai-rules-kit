@@ -29,9 +29,11 @@ Installer нь `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/`-г төсөл р
 
 Төсөлд аль хэдийн байгаа файлыг дарж бичихгүй, алгасаад жагсаана. Kit-ийн хувилбараар солих бол замын өмнө `--force` өгнө.
 
+Installer төслийн root-оос stack-ийг таниад (`package.json` + lockfile → pnpm / yarn / bun / npm, `Cargo.toml` → cargo, `go.mod` → go, `pubspec.yaml` → flutter / dart, `pyproject.toml` эсвэл `requirements.txt` → python) `AGENTS.md` §2-ийн хүснэгт болон `.claude/settings.json`-ийн permission-ийг тэр toolchain-ий командаар бөглөнө. Эдгээр нь тухайн toolchain-ий ердийн командууд бөгөөд төслийн script-ээс уншаагүй тул шалгах хэрэгтэй. Дэлгэрэнгүй хүснэгт: [README.md](README.md#stack-detection).
+
 Дараа нь төсөл дотроо:
-- [ ] `AGENTS.md` §1, §2, §9-ийг төслөөрөө бөглөнө (`<!-- FILL IN -->` гэсэн газрууд)
-- [ ] `.claude/settings.json` дахь `pnpm` командыг өөрийн package manager / build tool-оор солино
+- [ ] `AGENTS.md` §1, §9-ийг төслөөрөө бөглөнө (`<!-- FILL IN -->` гэсэн газрууд)
+- [ ] `AGENTS.md` §2 болон `.claude/settings.json`-ийн командууд төсөлтэй таарч байгааг шалгана
 - [ ] `.claude/rules/*.md` дахь `paths:`-г төслийн бүтэцтэй тааруулна
 - [ ] `.claude/settings.local.json`-г `.gitignore`-д нэмнэ
 

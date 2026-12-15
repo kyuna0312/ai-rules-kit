@@ -40,20 +40,41 @@ It never overwrites: a file that already exists in the project is skipped and li
 
 Then, in the project:
 
-1. Fill in the `<!-- FILL IN -->` sections of `AGENTS.md`: §1 Project, §2 Commands, §9 Gotchas.
-2. Replace `pnpm` in `.claude/settings.json` with your package manager or build tool, matching `AGENTS.md` §2.
+1. Fill in the `<!-- FILL IN -->` sections of `AGENTS.md`: §1 Project and §9 Gotchas.
+2. Check that the commands in `AGENTS.md` §2 and the `allow` list in `.claude/settings.json` match your project (see stack detection below).
 3. Adjust the `paths:` frontmatter in `.claude/rules/*.md` to your directory layout, or delete the rule files that do not apply.
 4. Add `.claude/settings.local.json` to `.gitignore`.
 
 To check the installer itself: `bash install.test.sh`
 
-## Adapting to a stack
+## Stack detection
 
-The defaults assume TypeScript with `pnpm`. For anything else, change three places and keep them in sync:
+The kit ships with `pnpm` commands. The installer looks at the root of the target project and swaps them for the detected toolchain, in the `AGENTS.md` §2 table and in the `allow` / `ask` lists of `.claude/settings.json`:
+
+| Found in the project root | Stack | Test command set |
+|---|---|---|
+| `package.json` + `pnpm-lock.yaml` | pnpm | `pnpm test` (the default, nothing rewritten) |
+| `package.json` + `yarn.lock` | yarn | `yarn test` |
+| `package.json` + `bun.lock` / `bun.lockb` | bun | `bun run test` |
+| `package.json`, no other lockfile | npm | `npm test` |
+| `Cargo.toml` | cargo | `cargo test` |
+| `go.mod` | go | `go test ./...` |
+| `pubspec.yaml` with `sdk: flutter` | flutter | `flutter test` |
+| `pubspec.yaml` otherwise | dart | `dart test` |
+| `pyproject.toml` or `requirements.txt` | python | `pytest` |
+
+The first match wins, so a project with both `package.json` and `Cargo.toml` is treated as a Node project.
+
+The commands are each toolchain's usual ones. The installer does not read your `package.json` scripts or check that `mypy` or `ruff` is installed, so a row such as `npm run typecheck` is a starting point to confirm, not a fact about your project.
+
+Only files the installer has just written are rewritten. An `AGENTS.md` or `settings.json` the project already had is left exactly as it was. Rewriting `settings.json` needs `jq`; without it the permissions stay at the `pnpm` defaults.
+
+If no stack is recognised, or the guess is wrong, set these by hand and keep them in sync:
 
 - `AGENTS.md` §2: the real install, test, typecheck and lint commands.
 - `.claude/settings.json`: the `allow` list, so those commands run without a prompt.
-- `.claude/rules/`: path-scoped rules for your layout. A Rust compiler project, for example, would drop `frontend.md` and `backend.md` and add a `compiler.md`.
+
+Path-scoped rules in `.claude/rules/` are never generated. A Rust compiler project, for example, would drop `frontend.md` and `backend.md` and add a `compiler.md`.
 
 ## What the guard hook does and does not do
 

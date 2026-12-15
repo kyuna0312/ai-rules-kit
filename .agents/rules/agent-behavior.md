@@ -15,7 +15,7 @@
 - Don't rename, reformat or reorganize files outside the task.
 
 ## Tool use
-- Prefer the project's scripts (`pnpm test`) over ad-hoc commands.
+- Prefer the project's commands (`AGENTS.md` §2) over ad-hoc ones.
 - Run long-running processes in the background and stop the ones you started.
 - Batch independent reads/searches; sequence dependent ones.
 
