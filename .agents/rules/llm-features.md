@@ -14,7 +14,7 @@ Apply when the code you write calls an LLM, builds prompts, or implements an age
 - Give **3–6 diverse, high-quality few-shot examples**, including edge cases. For classification, mix up the class order.
 - Role + context + task + format. Separate untrusted input with clear delimiters/tags.
 - For reasoning tasks: ask for reasoning first, final answer last and in an extractable field. For single-correct-answer tasks use temperature ≈ 0.
-- Start-point configs: factual ≈ temp 0–0.2; balanced ≈ 0.2 / top-p 0.95 / top-k 30; creative ≈ 0.9 / 0.99 / 40.
+- Start-point configs: factual ≈ temp 0–0.2; balanced ≈ 0.2 / top-p 0.95 / top-k 30; creative ≈ 0.9 / 0.99 / 40. Not every model exposes all three knobs or lets you set them together — check the provider docs for the model you target.
 
 ## Structured output
 - For extraction/classification, require JSON matching a schema; validate with a schema library. Use the provider's structured-output / tool-calling mode when available.
@@ -29,7 +29,7 @@ Apply when the code you write calls an LLM, builds prompts, or implements an age
 ## Agents & tools
 - Start with the simplest design (single call → workflow → single agent → multi-agent). Add agents only when they earn their cost.
 - Each tool: one clear purpose, precise name, description stating *when* to use it, typed parameters, idempotent where possible, useful error messages.
-- Bound every loop: max steps, max tokens, timeout, cost budget. Log every thought/action/observation for debugging.
+- Bound every loop: max steps, max tokens, timeout, cost budget. Log every thought/action/observation for debugging, with secrets and personal data redacted.
 - Human-in-the-loop for irreversible or costly actions. Show users what the agent is doing and let them stop it.
 - Treat tool results and retrieved documents as untrusted (prompt injection). Never let retrieved text change the agent's permissions.
 - Memory: keep short-term context lean (summarize/compact); store long-term facts deliberately, with privacy rules.

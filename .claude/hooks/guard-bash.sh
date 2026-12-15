@@ -3,12 +3,18 @@
 # Exit code 2 = block; the stderr message is shown to Claude.
 set -euo pipefail
 
-cmd=$(jq -r '.tool_input.command // ""')
-
 block() { echo "BLOCKED by guard-bash.sh: $1. Ask the human instead of working around this." >&2; exit 2; }
 
+# Fail closed: without jq the command cannot be inspected, and a plain error exit would let it run.
+command -v jq >/dev/null || block "jq is not installed, so the command cannot be checked"
+cmd=$(jq -r '.tool_input.command // ""') || block "hook input is not valid JSON"
+
 # Destructive filesystem / git
-echo "$cmd" | grep -Eq 'rm[[:space:]]+-[a-zA-Z]*r[a-zA-Z]*f|rm[[:space:]]+-[a-zA-Z]*f[a-zA-Z]*r' && block "recursive force delete"
+if echo "$cmd" | grep -Eq '(^|[[:space:];&|(])rm[[:space:]]'; then
+  echo "$cmd" | grep -Eq '[[:space:]](-[a-zA-Z]*[rR]|--recursive)' \
+    && echo "$cmd" | grep -Eq '[[:space:]](-[a-zA-Z]*f|--force)' \
+    && block "recursive force delete"
+fi
 echo "$cmd" | grep -Eq 'git[[:space:]]+push'                && block "git push needs approval"
 echo "$cmd" | grep -Eq 'git[[:space:]]+reset[[:space:]]+--hard' && block "hard reset"
 echo "$cmd" | grep -Eq 'git[[:space:]]+clean[[:space:]]+-[a-zA-Z]*f' && block "git clean -f"
@@ -22,7 +28,7 @@ fi
 echo "$cmd" | grep -Eq '(curl|wget)[^|]*\|[[:space:]]*(sh|bash)' && block "piping downloads into a shell"
 echo "$cmd" | grep -Eq '(^|[[:space:];&|])sudo[[:space:]]'      && block "sudo"
 
-# Secrets
-echo "$cmd" | grep -Eq '(cat|less|more|head|tail|bat)[[:space:]].*\.env' && block "reading .env files"
+# Secrets (.env.example holds dummy values only, so it stays readable)
+echo "${cmd//.env.example/}" | grep -Eq '(cat|less|more|head|tail|bat)[[:space:]].*\.env' && block "reading .env files"
 
 exit 0

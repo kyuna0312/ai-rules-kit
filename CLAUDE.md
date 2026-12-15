@@ -21,14 +21,18 @@ Use subagents to keep the main context clean:
 - Run independent subagents in parallel; never let two subagents edit the same file.
 
 ## Commands (`.claude/commands/`)
-`/plan <task>` · `/review` · `/fix-issue <n>` · `/ship`
+`/plan <task>` · `/review` · `/fix-issue <n>` · `/precommit`
 
 ## Model choice
 - Default model for most work. Switch to the strongest model for architecture, tricky debugging, or security review.
 - Use the fastest/cheapest model for mechanical edits (renames, formatting, boilerplate).
 
+## Path-scoped rules (`.claude/rules/`)
+`frontend.md` and `backend.md` load only when a file matching their `paths:` frontmatter is in play. Put area-specific rules there, not in this file.
+
 ## Verification is enforced by hooks
 `.claude/settings.json` runs a guard before Bash commands (blocks dangerous ones) and a formatter after edits.
+The guard is a pattern-matching seatbelt, not a sandbox: a command it lets through is not thereby approved.
 If a hook blocks you, **do not try to work around it** — explain what you wanted to do and ask.
 
 ## Memory hygiene

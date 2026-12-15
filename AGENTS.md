@@ -53,15 +53,13 @@ AI gets the first ~70% fast; the remaining 30% is where bugs live. Before saying
 ## 7. Git
 - Small, logical commits. One task = one commit. Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
 - Work on a branch for anything risky. Never rewrite shared history.
-- Mark AI-heavy commits with a trailer so reviewers know to look harder: `Assisted-by: AI`.
-
 ## 8. Detailed rules (read when relevant)
 - `.agents/rules/coding-standards.md` – style, naming, structure
 - `.agents/rules/testing.md` – what & how to test
 - `.agents/rules/security.md` – secrets, input, auth, prompt injection
 - `.agents/rules/llm-features.md` – rules when building LLM/agent features into the product
 - `.agents/rules/agent-behavior.md` – context, memory, tools, multi-agent etiquette
-- `.agents/workflows/` – step-by-step playbooks (feature, bugfix, refactor, review)
+- `.agents/workflows/` – step-by-step playbooks (feature, bugfix, refactor, code-review)
 - `.agents/skills/` – reusable skills (Agent Skills format)
 
 ## 9. Project-specific gotchas

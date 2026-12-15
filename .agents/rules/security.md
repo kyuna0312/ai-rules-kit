@@ -21,5 +21,9 @@
 - Connect only trusted MCP servers, with the narrowest scopes.
 
 ## Checklist for any diff touching auth, payments, file upload, or user data
-- [ ] Input validated  - [ ] AuthZ checked per object  - [ ] No secrets/PII in logs
-- [ ] Rate limiting considered  - [ ] Errors don't leak internals  - [ ] Tests for the abuse case
+- [ ] Input validated
+- [ ] AuthZ checked per object
+- [ ] No secrets/PII in logs
+- [ ] Rate limiting considered
+- [ ] Errors don't leak internals
+- [ ] Tests for the abuse case
