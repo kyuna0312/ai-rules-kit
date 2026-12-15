@@ -27,8 +27,8 @@
 - Log with context (ids, operation) but **never** secrets or personal data.
 
 ## Comments & docs
-- Comment *why*, not *what*. Update docs/README in the same change when behaviour changes.
-- Significant design decisions → short ADR in `docs/adr/NNNN-title.md`.
+- Comment *why*, not *what*.
+- Docs, ADRs and where each kind of knowledge lives: `.agents/rules/docs-and-knowledge.md`.
 
 ## Dependencies
 - Prefer the standard library and existing deps. New dep = justify (size, maintenance, license) in the report.

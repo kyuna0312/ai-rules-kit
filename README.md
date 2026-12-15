@@ -11,7 +11,7 @@ Copy it into a repository, fill in three sections, and every agent that works th
 |---|---|---|
 | `AGENTS.md` | Any agent (Codex, Cursor, Gemini CLI, Copilot, Claude Code…) | Project facts, commands, working loop, non-negotiables |
 | `CLAUDE.md` | Claude Code | Imports `AGENTS.md`, adds Claude Code specifics |
-| `.agents/rules/` | Any agent, on demand | Detailed rules: coding standards, testing, security, LLM features, agent behaviour |
+| `.agents/rules/` | Any agent, on demand | Detailed rules: coding standards, testing, security, LLM features, agent behaviour, docs and knowledge, UI design system |
 | `.agents/workflows/` | Any agent, on demand | Step-by-step playbooks: feature, bugfix, refactor, code review |
 | `.agents/skills/prompt-craft/` | Agents that support Agent Skills | Skill for writing and debugging LLM prompts |
 | `.claude/settings.json` | Claude Code | Permissions (allow / ask / deny) and hook wiring |

@@ -59,6 +59,8 @@ AI gets the first ~70% fast; the remaining 30% is where bugs live. Before saying
 - `.agents/rules/security.md` – secrets, input, auth, prompt injection
 - `.agents/rules/llm-features.md` – rules when building LLM/agent features into the product
 - `.agents/rules/agent-behavior.md` – context, memory, tools, multi-agent etiquette
+- `.agents/rules/docs-and-knowledge.md` – where knowledge lives, ADRs, keeping docs true
+- `.agents/rules/ui-design-system.md` – design tokens, shared components, changing the system
 - `.agents/workflows/` – step-by-step playbooks (feature, bugfix, refactor, code-review)
 - `.agents/skills/` – reusable skills (Agent Skills format)
 

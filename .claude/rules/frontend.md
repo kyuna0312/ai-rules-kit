@@ -13,3 +13,4 @@ paths:
 - Mobile-first; test at 360px width. Images have explicit size + `alt`.
 - Prices formatted with the locale formatter (e.g. `Intl.NumberFormat('mn-MN', { style: 'currency', currency: 'MNT' })`).
 - No business logic in components — use hooks/services.
+- Tokens and shared components: follow `.agents/rules/ui-design-system.md`.

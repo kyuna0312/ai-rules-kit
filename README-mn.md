@@ -7,7 +7,7 @@ English: [README.md](README.md)
 AGENTS.md                 ← бүх AI агентад нийтлэг дүрэм (Codex, Cursor, Gemini, Claude…)
 CLAUDE.md                 ← @AGENTS.md-г импортлоод Claude Code-д тусгай дүрэм нэмнэ
 .agents/
-  rules/                  ← дэлгэрэнгүй дүрмүүд (coding, testing, security, llm-features, agent-behavior)
+  rules/                  ← дэлгэрэнгүй дүрмүүд (coding, testing, security, llm-features, agent-behavior, docs-and-knowledge, ui-design-system)
   workflows/              ← алхам алхмаар playbook (feature, bugfix, refactor, code-review)
   skills/prompt-craft/    ← Agent Skills стандарт формат
 .claude/
