@@ -61,7 +61,9 @@ The kit ships with `pnpm` commands. The installer looks at the root of the targe
 | `go.mod` | go | `go test ./...` |
 | `pubspec.yaml` with `sdk: flutter` | flutter | `flutter test` |
 | `pubspec.yaml` otherwise | dart | `dart test` |
-| `pyproject.toml` or `requirements.txt` | python | `pytest` |
+| `pyproject.toml` + `uv.lock` | uv | `uv run pytest` |
+| `pyproject.toml` + `poetry.lock`, or a `[tool.poetry]` section | poetry | `poetry run pytest` |
+| `pyproject.toml` or `requirements.txt` otherwise | python (pip) | `pytest` |
 
 The first match wins, so a project with both `package.json` and `Cargo.toml` is treated as a Node project.
 

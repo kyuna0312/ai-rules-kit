@@ -96,8 +96,28 @@ project python-requirements "$tmp/python-requirements/requirements.txt"
 check_stack python-requirements 'pytest' 'pytest'
 has "$tmp/python-requirements/AGENTS.md" '| Dev server | `<fill in>` |'
 
+has "$tmp/python-requirements/AGENTS.md" '| Install | `pip install -r requirements.txt` |'
+
 project python-pyproject "$tmp/python-pyproject/pyproject.toml"
 check_stack python-pyproject 'pytest' 'pytest'
+has "$tmp/python-pyproject/AGENTS.md" '| Install | `pip install -e .` |'
+
+project uv "$tmp/uv/pyproject.toml" "$tmp/uv/uv.lock"
+check_stack uv 'uv run pytest' 'uv run pytest'
+has "$tmp/uv/AGENTS.md" '| Install | `uv sync` |'
+has "$tmp/uv/.claude/settings.json" '"Bash(uv add *)"'
+
+project poetry "$tmp/poetry/pyproject.toml" "$tmp/poetry/poetry.lock"
+check_stack poetry 'poetry run pytest' 'poetry run pytest'
+has "$tmp/poetry/AGENTS.md" '| Install | `poetry install` |'
+
+project poetry-unlocked
+printf '[tool.poetry]\nname = "demo"\n' > "$tmp/poetry-unlocked/pyproject.toml"
+check_stack poetry-unlocked 'poetry run pytest' 'poetry run pytest'
+
+# uv.lock wins when a project carries both lockfiles (a migration left the old one behind).
+project uv-over-poetry "$tmp/uv-over-poetry/pyproject.toml" "$tmp/uv-over-poetry/uv.lock" "$tmp/uv-over-poetry/poetry.lock"
+check_stack uv-over-poetry 'uv run pytest' 'uv run pytest'
 
 # package.json is checked first, so it wins over another stack's marker file.
 project mixed "$tmp/mixed/package.json" "$tmp/mixed/Cargo.toml"

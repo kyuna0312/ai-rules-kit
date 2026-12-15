@@ -27,7 +27,12 @@ detect_stack() {
   elif [ -f "$target/go.mod" ]; then echo go
   elif [ -f "$target/pubspec.yaml" ]; then
     if grep -q 'sdk: *flutter' "$target/pubspec.yaml"; then echo flutter; else echo dart; fi
-  elif [ -f "$target/pyproject.toml" ] || [ -f "$target/requirements.txt" ]; then echo python
+  elif [ -f "$target/pyproject.toml" ] || [ -f "$target/requirements.txt" ]; then
+    if   [ -f "$target/uv.lock" ]; then echo uv
+    # A poetry project that has not been locked yet still declares itself in pyproject.toml.
+    elif [ -f "$target/poetry.lock" ] || grep -qs '^\[tool\.poetry' "$target/pyproject.toml"; then echo poetry
+    else echo python
+    fi
   fi
 }
 
@@ -57,7 +62,14 @@ load_stack_commands() {
     dart)    c_install="dart pub get";     c_dev="dart run";     c_test="dart test";      c_type="dart analyze"
              c_lint="dart format .";                             c_add="dart pub add"
              allow="dart test|dart analyze|dart format" ;;
+    uv)      c_install="uv sync";          c_dev="<fill in>";    c_test="uv run pytest";  c_type="uv run mypy ."
+             c_lint="uv run ruff check --fix . && uv run ruff format ."; c_add="uv add"
+             allow="uv run pytest|uv run mypy|uv run ruff check|uv run ruff format" ;;
+    poetry)  c_install="poetry install";   c_dev="<fill in>";    c_test="poetry run pytest"; c_type="poetry run mypy ."
+             c_lint="poetry run ruff check --fix . && poetry run ruff format ."; c_add="poetry add"
+             allow="poetry run pytest|poetry run mypy|poetry run ruff check|poetry run ruff format" ;;
     python)  c_install="pip install -r requirements.txt"; c_dev="<fill in>"; c_test="pytest"; c_type="mypy ."
+             [ -f "$target/requirements.txt" ] || c_install="pip install -e ."
              c_lint="ruff check --fix . && ruff format .";       c_add="pip install"
              allow="pytest|mypy|ruff check|ruff format" ;;
     *)       return 1 ;;
