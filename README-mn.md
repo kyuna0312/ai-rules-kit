@@ -20,12 +20,20 @@ CLAUDE.md                 ← @AGENTS.md-г импортлоод Claude Code-д 
 ```
 
 ## Суулгах (Phase 1 — 10 мин)
-- [ ] Бүх файлыг repo-ийн root руу хуулна
-- [ ] `chmod +x .claude/hooks/*.sh` (`jq` суусан байх ёстой; байхгүй бол guard бүх Bash командыг блоклоно)
-- [ ] `bash .claude/hooks/guard-bash.test.sh` ажиллуулж guard зөв ажиллаж байгааг шалгана
+```sh
+git clone https://github.com/kyuna0312/ai-rules-kit
+./ai-rules-kit/install.sh /path/to/your/project
+```
+
+Installer нь `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/`-г төсөл рүү хуулж, hook-уудыг ажиллах эрхтэй болгоод guard-ийн шалгалтыг ажиллуулна. `jq` суусан байх ёстой; байхгүй бол guard бүх Bash командыг блоклоно.
+
+Төсөлд аль хэдийн байгаа файлыг дарж бичихгүй, алгасаад жагсаана. Kit-ийн хувилбараар солих бол замын өмнө `--force` өгнө.
+
+Дараа нь төсөл дотроо:
 - [ ] `AGENTS.md` §1, §2, §9-ийг төслөөрөө бөглөнө (`<!-- FILL IN -->` гэсэн газрууд)
 - [ ] `.claude/settings.json` дахь `pnpm` командыг өөрийн package manager / build tool-оор солино
 - [ ] `.claude/rules/*.md` дахь `paths:`-г төслийн бүтэцтэй тааруулна
+- [ ] `.claude/settings.local.json`-г `.gitignore`-д нэмнэ
 
 ## Тохируулах (Phase 2 — төсөл бүрээр)
 - **Мөнгөн Косметикс (React/TS + Node + PostgreSQL):** бэлэн загвар бараг шууд тохирно. §9-д MNT, захиалга/нөөцийн transaction дүрэм нэм.

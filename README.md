@@ -29,12 +29,23 @@ Copy it into a repository, fill in three sections, and every agent that works th
 
 ## Install
 
-1. Copy everything except the two README files into the root of your repository.
-2. Make the hooks executable: `chmod +x .claude/hooks/*.sh`
-3. Check the guard works on your machine: `bash .claude/hooks/guard-bash.test.sh`
-4. Fill in the `<!-- FILL IN -->` sections of `AGENTS.md`: §1 Project, §2 Commands, §9 Gotchas.
-5. Replace `pnpm` in `.claude/settings.json` with your package manager or build tool, matching `AGENTS.md` §2.
-6. Adjust the `paths:` frontmatter in `.claude/rules/*.md` to your directory layout, or delete the rule files that do not apply.
+```sh
+git clone https://github.com/kyuna0312/ai-rules-kit
+./ai-rules-kit/install.sh /path/to/your/project
+```
+
+The installer copies `AGENTS.md`, `CLAUDE.md`, `.agents/` and `.claude/` into the project, makes the hooks executable and runs the guard self-check there.
+
+It never overwrites: a file that already exists in the project is skipped and listed, so an existing `AGENTS.md` or `.claude/settings.json` is safe. Merge the skipped files by hand, or pass `--force` before the path to replace them with the kit's versions.
+
+Then, in the project:
+
+1. Fill in the `<!-- FILL IN -->` sections of `AGENTS.md`: §1 Project, §2 Commands, §9 Gotchas.
+2. Replace `pnpm` in `.claude/settings.json` with your package manager or build tool, matching `AGENTS.md` §2.
+3. Adjust the `paths:` frontmatter in `.claude/rules/*.md` to your directory layout, or delete the rule files that do not apply.
+4. Add `.claude/settings.local.json` to `.gitignore`.
+
+To check the installer itself: `bash install.test.sh`
 
 ## Adapting to a stack
 
