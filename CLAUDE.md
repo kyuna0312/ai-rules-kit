@@ -17,6 +17,7 @@ Use subagents to keep the main context clean:
 - `code-reviewer` – fresh-eyes review of a diff before I commit
 - `test-writer` – writes/extends tests for a given module
 - `security-auditor` – checks a diff for secrets, injection, authz gaps
+- `ui-reviewer` – reviews a visible UI change against the design system, from the user's side
 - For "read 30 files to answer one question" tasks: spawn a subagent and ask it to return **only the conclusion + file paths**.
 - Run independent subagents in parallel; never let two subagents edit the same file.
 

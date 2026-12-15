@@ -2,18 +2,61 @@
 
 Apply when building or changing user interface. Per-view requirements (states, i18n, accessibility baseline) are in `.claude/rules/frontend.md`; this file covers the shared system those views are built from.
 
+## Principles
+1. **One problem, one solution.** The same thing looks the same everywhere. A new screen copies an existing pattern before inventing one.
+2. **One main action per screen.** One primary button; the rest use quieter variants. Accents work because they are rare.
+3. **Show what the server says.** Never infer a status. Show success only after the server confirms it, never for a network failure.
+4. **Accessible by default.** Primitives handle focus, keyboard and ARIA; do not work around them.
+5. **Tokens before values.** A new colour, radius or shadow is a token first, in every theme.
+
 ## Tokens are the source of truth
 - Colour, spacing, type, radius, shadow, motion, z-index and breakpoints are defined once, in the project's token file (theme, CSS variables or `tokens.json`).
-- Components consume tokens. No raw hex values, no one-off pixel values, no new font sizes in a component.
+- Layers: raw values → theme mapping → components. Components use only the mapped names. No raw hex values, no palette classes, no one-off pixel values.
 - Name tokens by purpose, not appearance: `color-text-danger`, not `red-500`. Themes such as dark mode change token values, never component code.
 - If the design lives in a design tool, token and component names match between the tool and the code.
+
+## Colour
+- Pick by role, never by hue: surface, text, brand, status, line, overlay.
+- Surfaces step in levels (page, panel, raised). Depth comes from surface lightness first, shadow second.
+- Text steps down in emphasis: foreground → muted → subtle.
+- Status is a tint plus an icon or a label. Colour is never the only signal.
+- Contrast is checked by a test that reads the token file: text pairs at 4.5:1, large text and the focus ring at 3:1, in every theme. A new token that carries text adds its pairs to that test.
+
+## Type, spacing and layout
+- One `h1` per page, headings in order. A small fixed set of sizes and weights.
+- Numbers in tables use tabular figures and align right. Dates and money go through the one shared formatter.
+- Spacing comes from the scale. Prefer `gap` on the parent over margins on children.
+- The shell (header, navigation, `main`) owns outer padding and content width. Pages do not add their own.
+- Design from the narrowest supported width upward. No page scrolls horizontally; a wide table scrolls inside its own container.
+
+## Interaction and motion
+- Primitives already style hover, focus, active, disabled and invalid. Do not restyle them per screen.
+- Motion is short (about 100 to 300ms) and explains where something came from. Nothing important depends on an animation finishing.
+- Transition named properties, not `all`. New easings and keyframes live with the tokens, never inside a component.
+- `prefers-reduced-motion` is honoured globally.
+- Everything works without a pointer. Escape closes an overlay and focus returns to what opened it.
+
+## Patterns
+| State | Show |
+|---|---|
+| Loading | A skeleton shaped like the result, not a spinner in the middle of the page |
+| Empty | Why it is empty, and the action that fills it. "Nothing exists" and "no match for these filters" are different messages |
+| Error | What failed, with retry when retrying can help |
+| Data | The content |
+
+- **Forms:** label, hint and error are tied to their control. Fields are required unless marked optional, in words. On a failed submit, focus moves to the first invalid control. Errors sit beside the field. The submit button is disabled while sending, and entered values survive a failure. The browser validates shape; the server decides.
+- **Feedback:** confirm a destructive or irreversible action in a dialog that names what will happen. Toast the result of an action. Do not toast validation errors.
+- **Lists:** filters, page, sort and the open record live in the URL, so a view can be shared and the back button works.
+- **Charts:** every chart's numbers are also available as text (a legend, a list or a visually hidden table).
+- Essential text is never only in a tooltip.
 
 ## Components
 - Reuse before you create. Search the existing components first; extend one with a variant before writing a second one that looks almost the same.
 - Layers, lowest first: tokens → primitives (Button, Input) → composites (FormField, Modal) → feature and page components. A lower layer never imports a higher one.
 - Variants are a closed list (`size: sm | md | lg`), not free-form style props. An inline override needed twice is a missing variant.
 - Promote a component to the shared set on its second or third real use, not in anticipation.
-- No business logic or data fetching inside shared components.
+- Shared components take props and fetch nothing. No business logic inside them.
+- Components generated by a UI kit's CLI: record every local change to them, so it can be re-applied after regenerating.
 
 ## A shared component is done when it has
 - [ ] A small, typed API with sensible defaults
@@ -21,7 +64,21 @@ Apply when building or changing user interface. Per-view requirements (states, i
 - [ ] Keyboard operation, a visible focus ring, and a name a screen reader announces
 - [ ] Behaviour at the narrowest supported width, and with long or translated text
 - [ ] Respect for `prefers-reduced-motion`; touch targets of at least 44px
-- [ ] A usage example where the project keeps them (stories or docs)
+- [ ] An example in the component playground
+
+## Document the system
+- Keep it in `docs/system-design/`. Its `README.md` is an index: each document, what it covers, and the code file that is its source of truth. It also holds the principles, a short do / don't table, and the steps below.
+- One short document per topic, added when there is something to say: foundations, colours, typography, spacing and layout, responsive, components (the inventory), patterns, interactions, accessibility.
+- Documents describe intent and point at code. They do not copy values or class strings.
+- Write known gaps down where the reader will meet them.
+- Keep a playground page or component explorer that shows every primitive and pattern in every state.
+
+## Adding a token or component
+1. Check whether an existing token, primitive or pattern already solves it. It usually does.
+2. Otherwise: a token goes in the token file for every theme; a component goes in its layer and gets a row in the inventory.
+3. Add an example to the playground.
+4. Look at it at the narrowest width and at desktop width, in each theme.
+5. Change the code and `docs/system-design/` in the same change.
 
 ## Changing the system
 - A token or shared component is a public API. Changing one follows the plan step in `AGENTS.md` §3.

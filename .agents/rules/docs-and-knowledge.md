@@ -9,6 +9,7 @@ Apply when a change alters behaviour, records a decision, or teaches you somethi
 | Rules every agent must follow | `AGENTS.md` (short) and `.agents/rules/` (detail) |
 | Why a decision was made | `docs/adr/NNNN-title.md` |
 | How a subsystem works | `docs/<area>.md` |
+| How the UI is built (tokens, components, patterns) | `docs/system-design/`, see `ui-design-system.md` |
 | A procedure that repeats | `.agents/workflows/` |
 | A trap specific to this project | `AGENTS.md` §9, one line |
 | API reference | Generated from the code, never written by hand |

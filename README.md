@@ -17,7 +17,7 @@ Copy it into a repository, fill in three sections, and every agent that works th
 | `.claude/settings.json` | Claude Code | Permissions (allow / ask / deny) and hook wiring |
 | `.claude/hooks/` | Claude Code | `guard-bash.sh` blocks dangerous shell commands, `format-file.sh` formats edited files |
 | `.claude/rules/` | Claude Code | Rules loaded only for matching paths (`frontend.md`, `backend.md`) |
-| `.claude/agents/` | Claude Code | Subagents: `planner`, `code-reviewer`, `test-writer`, `security-auditor` |
+| `.claude/agents/` | Claude Code | Subagents: `planner`, `code-reviewer`, `test-writer`, `security-auditor`, `ui-reviewer` |
 | `.claude/commands/` | Claude Code | Slash commands: `/plan`, `/review`, `/fix-issue`, `/precommit` |
 | `.claude/skills/prompt-craft/` | Claude Code | Symlink to the skill above |
 

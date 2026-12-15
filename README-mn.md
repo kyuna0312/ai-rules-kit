@@ -14,7 +14,7 @@ CLAUDE.md                 ← @AGENTS.md-г импортлоод Claude Code-д 
   settings.json           ← permissions (allow/ask/deny) + hooks
   hooks/                  ← guard-bash.sh (аюултай команд блоклох), format-file.sh
   rules/                  ← зөвхөн тодорхой path дээр ачаалагдах дүрэм (frontend, backend)
-  agents/                 ← subagents: planner, code-reviewer, test-writer, security-auditor
+  agents/                 ← subagents: planner, code-reviewer, test-writer, security-auditor, ui-reviewer
   commands/               ← /plan, /review, /fix-issue, /precommit
   skills/prompt-craft/    ← .agents/skills/prompt-craft руу symlink
 ```
