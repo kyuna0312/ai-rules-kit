@@ -12,6 +12,7 @@ bash "$kit/install.sh" "$tmp" >/dev/null
 [ -f "$tmp/.agents/rules/security.md" ] || fail ".agents rules not installed"
 [ -f "$tmp/.claude/settings.json" ] || fail "settings.json not installed"
 [ -x "$tmp/.claude/hooks/guard-bash.sh" ] || fail "guard hook is not executable"
+[ -x "$tmp/.claude/hooks/format-file.sh" ] || fail "format hook is not executable"
 [ -L "$tmp/.claude/skills/prompt-craft" ] || fail "skill symlink was not kept as a symlink"
 [ -f "$tmp/.claude/skills/prompt-craft/SKILL.md" ] || fail "skill symlink does not resolve"
 [ ! -e "$tmp/README.md" ] || fail "README.md must not be installed"
@@ -34,38 +35,6 @@ project() { mkdir -p "$tmp/$1"; shift; for f in "$@"; do : > "$f"; done; }
 has() { grep -qF -- "$2" "$1" || fail "$1 lacks: $2"; }
 lacks() { if grep -qF -- "$2" "$1"; then fail "$1 still has: $2"; fi; }
 
-rust="$tmp/rust"
-project rust "$rust/Cargo.toml"
-bash "$kit/install.sh" "$rust" >/dev/null
-has "$rust/AGENTS.md" '| Test (must pass before "done") | `cargo test` |'
-has "$rust/AGENTS.md" '| Lint + format | `cargo clippy -- -D warnings && cargo fmt` |'
-lacks "$rust/AGENTS.md" 'pnpm'
-jq empty "$rust/.claude/settings.json" || fail "settings.json is not valid JSON after the rewrite"
-has "$rust/.claude/settings.json" '"Bash(cargo test*)"'
-has "$rust/.claude/settings.json" '"Bash(cargo add *)"'
-has "$rust/.claude/settings.json" '"Bash(git status*)"'
-has "$rust/.claude/settings.json" '"Bash(git push *)"'
-lacks "$rust/.claude/settings.json" 'pnpm'
-
-npm="$tmp/npm"
-project npm "$npm/package.json" "$npm/package-lock.json"
-bash "$kit/install.sh" "$npm" >/dev/null
-has "$npm/AGENTS.md" '| Install | `npm install` |'
-has "$npm/AGENTS.md" '| Lint + format | `npm run lint -- --fix && npm run format` |'
-[ "$(grep -cF '"Bash(npm install *)"' "$npm/.claude/settings.json")" -eq 1 ] || fail "duplicate npm install permission"
-
-pnpm="$tmp/pnpm"
-project pnpm "$pnpm/package.json" "$pnpm/pnpm-lock.yaml"
-bash "$kit/install.sh" "$pnpm" >/dev/null
-cmp -s "$kit/AGENTS.md" "$pnpm/AGENTS.md" || fail "pnpm project: AGENTS.md should be unchanged"
-cmp -s "$kit/.claude/settings.json" "$pnpm/.claude/settings.json" || fail "pnpm project: settings.json should be unchanged"
-
-flutter="$tmp/flutter"
-project flutter
-printf 'dependencies:\n  flutter:\n    sdk: flutter\n' > "$flutter/pubspec.yaml"
-bash "$kit/install.sh" "$flutter" >/dev/null
-has "$flutter/AGENTS.md" '| Test (must pass before "done") | `flutter test` |'
-
 check_stack() { # check_stack <folder> <test command> <allowed command prefix>
   local dir="$tmp/$1"
   bash "$kit/install.sh" "$dir" >/dev/null
@@ -75,6 +44,29 @@ check_stack() { # check_stack <folder> <test command> <allowed command prefix>
   has "$dir/.claude/settings.json" "\"Bash($3*)\""
   lacks "$dir/.claude/settings.json" 'pnpm'
 }
+
+project cargo "$tmp/cargo/Cargo.toml"
+check_stack cargo 'cargo test' 'cargo test'
+has "$tmp/cargo/AGENTS.md" '| Lint + format | `cargo clippy -- -D warnings && cargo fmt` |'
+has "$tmp/cargo/.claude/settings.json" '"Bash(cargo add *)"'
+# The rewrite swaps only the pnpm entries; the rest of the permissions survive.
+has "$tmp/cargo/.claude/settings.json" '"Bash(git status*)"'
+has "$tmp/cargo/.claude/settings.json" '"Bash(git push *)"'
+
+project npm "$tmp/npm/package.json" "$tmp/npm/package-lock.json"
+check_stack npm 'npm test' 'npm test'
+has "$tmp/npm/AGENTS.md" '| Install | `npm install` |'
+has "$tmp/npm/AGENTS.md" '| Lint + format | `npm run lint -- --fix && npm run format` |'
+[ "$(grep -cF '"Bash(npm install *)"' "$tmp/npm/.claude/settings.json")" -eq 1 ] || fail "duplicate npm install permission"
+
+project pnpm "$tmp/pnpm/package.json" "$tmp/pnpm/pnpm-lock.yaml"
+bash "$kit/install.sh" "$tmp/pnpm" >/dev/null
+cmp -s "$kit/AGENTS.md" "$tmp/pnpm/AGENTS.md" || fail "pnpm project: AGENTS.md should be unchanged"
+cmp -s "$kit/.claude/settings.json" "$tmp/pnpm/.claude/settings.json" || fail "pnpm project: settings.json should be unchanged"
+
+project flutter
+printf 'dependencies:\n  flutter:\n    sdk: flutter\n' > "$tmp/flutter/pubspec.yaml"
+check_stack flutter 'flutter test' 'flutter test'
 
 project yarn "$tmp/yarn/package.json" "$tmp/yarn/yarn.lock"
 check_stack yarn 'yarn test' 'yarn test'
@@ -95,7 +87,6 @@ check_stack dart 'dart test' 'dart test'
 project python-requirements "$tmp/python-requirements/requirements.txt"
 check_stack python-requirements 'pytest' 'pytest'
 has "$tmp/python-requirements/AGENTS.md" '| Dev server | `<fill in>` |'
-
 has "$tmp/python-requirements/AGENTS.md" '| Install | `pip install -r requirements.txt` |'
 
 project python-pyproject "$tmp/python-pyproject/pyproject.toml"
