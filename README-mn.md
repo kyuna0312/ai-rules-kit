@@ -12,7 +12,7 @@ CLAUDE.md                 ← @AGENTS.md-г импортлоод Claude Code-д 
   skills/prompt-craft/    ← Agent Skills стандарт формат
 .claude/
   settings.json           ← permissions (allow/ask/deny) + hooks
-  hooks/                  ← guard-bash.sh (аюултай команд блоклох), format-file.sh
+  hooks/                  ← guard-bash.sh (аюултай команд блоклох), format-file.sh, тус бүрийн .test.sh
   rules/                  ← зөвхөн тодорхой path дээр ачаалагдах дүрэм (frontend, backend)
   agents/                 ← subagents: planner, code-reviewer, test-writer, security-auditor, ui-reviewer
   commands/               ← /plan, /review, /fix-issue, /precommit
@@ -36,6 +36,8 @@ Installer төслийн root-оос stack-ийг таниад (`package.json` +
 - [ ] `AGENTS.md` §2 болон `.claude/settings.json`-ийн командууд төсөлтэй таарч байгааг шалгана
 - [ ] `.claude/rules/*.md` дахь `paths:`-г төслийн бүтэцтэй тааруулна
 - [ ] `.claude/settings.local.json`-г `.gitignore`-д нэмнэ
+
+Kit-ийг өөрчилсний дараа `bash test.sh` ажиллуулна: hook-ууд, installer болон баримт бичиг дэх замууд бүгд шалгагдана.
 
 ## Тохируулах (Phase 2 — төсөл бүрээр)
 - **Мөнгөн Косметикс (React/TS + Node + PostgreSQL):** бэлэн загвар бараг шууд тохирно. §9-д MNT, захиалга/нөөцийн transaction дүрэм нэм.

@@ -15,7 +15,7 @@ Copy it into a repository, fill in three sections, and every agent that works th
 | `.agents/workflows/` | Any agent, on demand | Step-by-step playbooks: feature, bugfix, refactor, code review, LLM feature |
 | `.agents/skills/prompt-craft/` | Agents that support Agent Skills | Skill for writing and debugging LLM prompts |
 | `.claude/settings.json` | Claude Code | Permissions (allow / ask / deny) and hook wiring |
-| `.claude/hooks/` | Claude Code | `guard-bash.sh` blocks dangerous shell commands, `format-file.sh` formats edited files |
+| `.claude/hooks/` | Claude Code | `guard-bash.sh` blocks dangerous shell commands, `format-file.sh` formats edited files; each has a `.test.sh` self-check |
 | `.claude/rules/` | Claude Code | Rules loaded only for matching paths (`frontend.md`, `backend.md`) |
 | `.claude/agents/` | Claude Code | Subagents: `planner`, `code-reviewer`, `test-writer`, `security-auditor`, `ui-reviewer` |
 | `.claude/commands/` | Claude Code | Slash commands: `/plan`, `/review`, `/fix-issue`, `/precommit` |
@@ -45,7 +45,9 @@ Then, in the project:
 3. Adjust the `paths:` frontmatter in `.claude/rules/*.md` to your directory layout, or delete the rule files that do not apply.
 4. Add `.claude/settings.local.json` to `.gitignore`.
 
-To check the installer itself: `bash install.test.sh`
+## Testing the kit
+
+`bash test.sh` runs every self-check: the guard hook, the format hook, the installer, and a check that every kit path the documents name exists. Run it before committing a change to the kit.
 
 ## Stack detection
 
