@@ -12,7 +12,7 @@ Goal in one sentence · target model · input shape · desired output format · 
 ```
 <role>You are a {role} for {product}.</role>
 <context>{stable background the model needs}</context>
-<task>{action verb} … Be specific about length, language, audience.</task>
+<task>{action verb: classify, extract, summarize, rank, rewrite…} … Be specific about length, language, audience.</task>
 <rules>Positive instructions first ("Only return …"). Constraints only for safety/format.</rules>
 <examples>3–6 diverse examples incl. edge cases; mix class order</examples>
 <output_format>JSON schema or exact template</output_format>
@@ -32,10 +32,10 @@ Goal in one sentence · target model · input shape · desired output format · 
 | The prompt has stopped improving | Have a model write 5–10 variants of the instruction, score each on the eval cases, keep the best |
 
 ## 4. Configure
-Factual/extraction: temp 0–0.2 · Balanced: 0.2 / top-p 0.95 / top-k 30 · Creative: 0.9 / 0.99 / 40. Set max tokens to fit the full output (truncated JSON breaks parsers). A token limit cuts output off, it does not shorten it: ask for the length in the prompt.
+Factual/extraction: temp 0–0.2 · Balanced: 0.2 / top-p 0.95 / top-k 30 · Creative: 0.9 / 0.99 / 40. Not every model exposes all three knobs or lets you set them together: check the provider docs. Set max tokens to fit the full output (truncated JSON breaks parsers). A token limit cuts output off, it does not shorten it: ask for the length in the prompt.
 
 ## 5. Test & document
-- Run against the examples + edge cases; record each attempt: version, model, config, prompt, output, verdict (OK / NOT OK / SOMETIMES), notes.
+- Run against the examples + edge cases; record each attempt: name/version, goal, model, temperature/top-p/top-k, max tokens, prompt, output, verdict (OK / NOT OK / SOMETIMES), notes.
 - Run each case 3+ times. A prompt that passes only some runs is SOMETIMES, not OK.
 - For retrieval prompts, also record the query, the chunk settings and the chunks that were inserted.
 - Change one thing at a time. Keep the winning prompt in its own versioned file, not inline in code.

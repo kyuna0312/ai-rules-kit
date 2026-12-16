@@ -6,18 +6,12 @@ Step by step: `.agents/workflows/llm-feature.md`. Measuring it: `llm-evals.md`.
 ## Prompts are code
 - Store prompts in separate files (`prompts/<name>.v<N>.md` or similar), not inline strings scattered through logic.
 - Use variables/templates (`{city}`, `{user_query}`) — never concatenate raw user input into the instruction section.
-- Version every prompt. Keep a log per attempt: name/version, goal, model, temperature/top-p/top-k, max tokens, prompt, output, verdict (OK / NOT OK / SOMETIMES).
-- For retrieval features the log also records what went into the prompt: the query, the chunk settings and the chunks returned.
+- Version every prompt and log every attempt (the fields are in the `prompt-craft` skill, step 5).
 - Re-test prompts whenever the model or its config changes.
 
 ## Writing prompts
-- Be specific about the output (format, length, audience, language). Prefer **positive instructions** ("only return X") over long lists of "don't".
-- Use action verbs: classify, extract, summarize, rank, rewrite…
-- Give **3–6 diverse, high-quality few-shot examples**, including edge cases. For classification, mix up the class order.
-- Role + context + task + format. Separate untrusted input with clear delimiters/tags.
-- For reasoning tasks: ask for reasoning first, final answer last and in an extractable field. For single-correct-answer tasks use temperature ≈ 0.
-- Start-point configs: factual ≈ temp 0–0.2; balanced ≈ 0.2 / top-p 0.95 / top-k 30; creative ≈ 0.9 / 0.99 / 40. Not every model exposes all three knobs or lets you set them together — check the provider docs for the model you target.
-- A max-token limit cuts the output off; it does not make it shorter. Ask for the length you want in the prompt.
+- Write and change prompts with the `prompt-craft` skill (`.agents/skills/prompt-craft/SKILL.md`): structure, examples, technique, sampling settings, testing.
+- Separate untrusted input with clear delimiters/tags, always.
 
 ## Structured output
 - For extraction/classification, require JSON matching a schema; validate with a schema library. Use the provider's structured-output / tool-calling mode when available.

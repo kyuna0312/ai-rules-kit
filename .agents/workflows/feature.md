@@ -17,9 +17,8 @@
 - [ ] Commit each green slice. When a slice changes what you know, update the plan and say so.
 
 ## Phase 3 — Harden (the last 30%)
-- [ ] Error/loading/empty states, i18n strings, accessibility
-- [ ] Security checklist (`.agents/rules/security.md`)
-- [ ] Performance on slow devices/networks if UI
+- [ ] Walk the quality bar in `AGENTS.md` §5, item by item
+- [ ] Auth, payments, uploads or user data touched: the checklist in `.agents/rules/security.md`
 
 ## Phase 4 — Verify & report
 - [ ] `test`, `typecheck`, `lint` all green — paste the summary

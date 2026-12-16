@@ -9,7 +9,7 @@ Review AI-generated code like a junior developer's PR: assume it compiles, doubt
 ## Pass 2 — Correctness
 - [ ] Edge cases, null/empty, off-by-one, timezones, concurrency
 - [ ] Errors handled and surfaced properly
-- [ ] Hallucination check: do all called functions, packages, env vars and config keys actually exist?
+- [ ] Hallucination check: do all called functions, packages, env vars and config keys actually exist? Grep for each.
 
 ## Pass 3 — Security & data
 - [ ] Input validation, authz per object, injection, secrets/PII in logs

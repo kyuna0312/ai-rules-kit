@@ -31,9 +31,7 @@
 
 ## Code the human can own
 - The human should merge only what they understand. Explain every non-obvious part of a change: why this approach, what it depends on, what would break it.
-- Prefer the solution the team can maintain over the cleverest one.
 - Point the reviewer at what deserves their attention: the riskiest hunk, the assumption you made, the path you could not test. A confident summary invites approval without review.
-- Keep unrelated changes in separate commits, so each can be reviewed and reverted alone.
 
 ## Tool use
 - Prefer the project's commands (`AGENTS.md` §2) over ad-hoc ones.

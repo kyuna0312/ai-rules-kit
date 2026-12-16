@@ -46,5 +46,5 @@ The guard is a pattern-matching seatbelt, not a sandbox: a command it lets throu
 If a hook blocks you, **do not try to work around it** — explain what you wanted to do and ask.
 
 ## Memory hygiene
-- When I correct you on a convention, propose a one-line addition to `AGENTS.md` §9 (gotchas) so it sticks.
+- Follow the learning loop in `.agents/rules/agent-behavior.md`: corrections become `AGENTS.md` §9 lines.
 - Don't put temporary task state in this file.
