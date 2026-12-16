@@ -9,26 +9,30 @@ block() { echo "BLOCKED by guard-bash.sh: $1. Ask the human instead of working a
 command -v jq >/dev/null || block "jq is not installed, so the command cannot be checked"
 cmd=$(jq -r '.tool_input.command // ""') || block "hook input is not valid JSON"
 
+# has <extended regex> [text]: true when the text (the command by default) matches.
+has()   { printf '%s\n' "${2-$cmd}" | grep -Eq  -- "$1"; }
+has_i() { printf '%s\n' "${2-$cmd}" | grep -Eiq -- "$1"; }
+
 # Destructive filesystem / git
-if echo "$cmd" | grep -Eq '(^|[[:space:];&|(])rm[[:space:]]'; then
-  echo "$cmd" | grep -Eq '[[:space:]](-[a-zA-Z]*[rR]|--recursive)' \
-    && echo "$cmd" | grep -Eq '[[:space:]](-[a-zA-Z]*f|--force)' \
-    && block "recursive force delete"
+if has '(^|[[:space:];&|(])rm[[:space:]]' \
+   && has '[[:space:]](-[a-zA-Z]*[rR]|--recursive)' \
+   && has '[[:space:]](-[a-zA-Z]*f|--force)'; then
+  block "recursive force delete"
 fi
-echo "$cmd" | grep -Eq 'git[[:space:]]+push'                && block "git push needs approval"
-echo "$cmd" | grep -Eq 'git[[:space:]]+reset[[:space:]]+--hard' && block "hard reset"
-echo "$cmd" | grep -Eq 'git[[:space:]]+clean[[:space:]]+-[a-zA-Z]*f' && block "git clean -f"
+has 'git[[:space:]]+push'                       && block "git push needs approval"
+has 'git[[:space:]]+reset[[:space:]]+--hard'    && block "hard reset"
+has 'git[[:space:]]+clean[[:space:]]+-[a-zA-Z]*f' && block "git clean -f"
 
 # Database resets unless explicitly local
-if echo "$cmd" | grep -Eiq 'db:reset|migrate:fresh|migrate[[:space:]]+reset|drop[[:space:]]+(database|table)|prisma[[:space:]]+migrate[[:space:]]+reset'; then
+if has_i 'db:reset|migrate:fresh|migrate[[:space:]]+reset|drop[[:space:]]+(database|table)|prisma[[:space:]]+migrate[[:space:]]+reset'; then
   [ "${AGENT_ENV:-}" = "local" ] || block "DB reset/drop only allowed when AGENT_ENV=local"
 fi
 
 # Remote code execution / privilege
-echo "$cmd" | grep -Eq '(curl|wget)[^|]*\|[[:space:]]*(sh|bash)' && block "piping downloads into a shell"
-echo "$cmd" | grep -Eq '(^|[[:space:];&|])sudo[[:space:]]'      && block "sudo"
+has '(curl|wget)[^|]*\|[[:space:]]*(sh|bash)' && block "piping downloads into a shell"
+has '(^|[[:space:];&|])sudo[[:space:]]'      && block "sudo"
 
 # Secrets (.env.example holds dummy values only, so it stays readable)
-echo "${cmd//.env.example/}" | grep -Eq '(cat|less|more|head|tail|bat)[[:space:]].*\.env' && block "reading .env files"
+has '(cat|less|more|head|tail|bat)[[:space:]].*\.env' "${cmd//.env.example/}" && block "reading .env files"
 
 exit 0
