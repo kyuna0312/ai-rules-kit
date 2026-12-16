@@ -25,8 +25,8 @@ Every non-trivial task follows **Explore → Plan → Implement → Verify → R
 1. **Explore** – read the relevant files and existing helpers before writing anything. Reuse, don't duplicate.
 2. **Plan** – if the change touches **>2 files**, a public API, the DB schema, auth, payments or infra: write a short plan (files to touch, order, risks, how you'll verify) and wait for approval.
 3. **Implement** – smallest change that satisfies the goal. Match existing conventions. No drive-by refactors.
-4. **Verify** – run typecheck + tests + lint. Read the actual output. Fix root causes, not symptoms. Never claim success without evidence.
-5. **Report** – what changed, why, how it was verified, what is left / risky. Be brief.
+4. **Verify** – run typecheck + tests + lint. Read the actual output. Fix root causes, not symptoms. Never claim success without evidence. Two failed fixes for the same problem: stop patching and re-diagnose.
+5. **Report** – what changed, why, how it was verified, what is left / risky. Say what you verified and what you only inferred. Be brief.
 
 ## 4. Non-negotiables
 - **Never** commit secrets, `.env`, real customer data, or credentials. Never print them in logs.
@@ -53,15 +53,17 @@ AI gets the first ~70% fast; the remaining 30% is where bugs live. Before saying
 ## 7. Git
 - Small, logical commits. One task = one commit. Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
 - Work on a branch for anything risky. Never rewrite shared history.
+
 ## 8. Detailed rules (read when relevant)
 - `.agents/rules/coding-standards.md` – style, naming, structure
 - `.agents/rules/testing.md` – what & how to test
 - `.agents/rules/security.md` – secrets, input, auth, prompt injection
 - `.agents/rules/llm-features.md` – rules when building LLM/agent features into the product
-- `.agents/rules/agent-behavior.md` – context, memory, tools, multi-agent etiquette
+- `.agents/rules/llm-evals.md` – eval sets, judges, reliability and safety cases for those features
+- `.agents/rules/agent-behavior.md` – context, working notes, what to do when stuck, tools, multi-agent etiquette
 - `.agents/rules/docs-and-knowledge.md` – where knowledge lives, ADRs, keeping docs true
 - `.agents/rules/ui-design-system.md` – design tokens, shared components, changing the system
-- `.agents/workflows/` – step-by-step playbooks (feature, bugfix, refactor, code-review)
+- `.agents/workflows/` – step-by-step playbooks (feature, bugfix, refactor, code-review, llm-feature)
 - `.agents/skills/` – reusable skills (Agent Skills format)
 
 ## 9. Project-specific gotchas

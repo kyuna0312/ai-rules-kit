@@ -11,8 +11,8 @@ Copy it into a repository, fill in three sections, and every agent that works th
 |---|---|---|
 | `AGENTS.md` | Any agent (Codex, Cursor, Gemini CLI, Copilot, Claude Code…) | Project facts, commands, working loop, non-negotiables |
 | `CLAUDE.md` | Claude Code | Imports `AGENTS.md`, adds Claude Code specifics |
-| `.agents/rules/` | Any agent, on demand | Detailed rules: coding standards, testing, security, LLM features, agent behaviour, docs and knowledge, UI design system |
-| `.agents/workflows/` | Any agent, on demand | Step-by-step playbooks: feature, bugfix, refactor, code review |
+| `.agents/rules/` | Any agent, on demand | Detailed rules: coding standards, testing, security, LLM features, LLM evals, agent behaviour, docs and knowledge, UI design system |
+| `.agents/workflows/` | Any agent, on demand | Step-by-step playbooks: feature, bugfix, refactor, code review, LLM feature |
 | `.agents/skills/prompt-craft/` | Agents that support Agent Skills | Skill for writing and debugging LLM prompts |
 | `.claude/settings.json` | Claude Code | Permissions (allow / ask / deny) and hook wiring |
 | `.claude/hooks/` | Claude Code | `guard-bash.sh` blocks dangerous shell commands, `format-file.sh` formats edited files |
@@ -95,5 +95,6 @@ It also matches a pattern anywhere in the command, so `git commit -m "document g
 ## Keeping it useful
 
 - An agent repeats a mistake twice: add one line to `AGENTS.md` §9.
+- An LLM feature fails in production: add the case to its eval set (`.agents/rules/llm-evals.md`).
 - A procedure repeats three times: turn it into a workflow or a skill.
 - `CLAUDE.md` grows past about 150 lines: move the detail into `.claude/rules/` or a skill.

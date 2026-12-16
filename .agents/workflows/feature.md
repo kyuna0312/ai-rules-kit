@@ -9,10 +9,12 @@
 - [ ] Data model / API changes (and migrations)
 - [ ] Test plan (happy, failure, edge)
 - [ ] Risks & rollback
+- [ ] Unknowns: what you must investigate first, and which answer would change the plan
 
 ## Phase 2 — Implement in thin vertical slices
 - [ ] Slice 1: types/schema → logic → test → green
 - [ ] Slice 2…: repeat. Typecheck after each slice.
+- [ ] Commit each green slice. When a slice changes what you know, update the plan and say so.
 
 ## Phase 3 — Harden (the last 30%)
 - [ ] Error/loading/empty states, i18n strings, accessibility

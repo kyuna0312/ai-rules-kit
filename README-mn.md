@@ -7,8 +7,8 @@ English: [README.md](README.md)
 AGENTS.md                 ← бүх AI агентад нийтлэг дүрэм (Codex, Cursor, Gemini, Claude…)
 CLAUDE.md                 ← @AGENTS.md-г импортлоод Claude Code-д тусгай дүрэм нэмнэ
 .agents/
-  rules/                  ← дэлгэрэнгүй дүрмүүд (coding, testing, security, llm-features, agent-behavior, docs-and-knowledge, ui-design-system)
-  workflows/              ← алхам алхмаар playbook (feature, bugfix, refactor, code-review)
+  rules/                  ← дэлгэрэнгүй дүрмүүд (coding, testing, security, llm-features, llm-evals, agent-behavior, docs-and-knowledge, ui-design-system)
+  workflows/              ← алхам алхмаар playbook (feature, bugfix, refactor, code-review, llm-feature)
   skills/prompt-craft/    ← Agent Skills стандарт формат
 .claude/
   settings.json           ← permissions (allow/ask/deny) + hooks
@@ -44,5 +44,6 @@ Installer төслийн root-оос stack-ийг таниад (`package.json` +
 
 ## Тасралтгүй сайжруулах (Phase 3)
 - [ ] Агент нэг алдааг 2 удаа давтвал → `AGENTS.md` §9-д нэг мөр нэм
+- [ ] LLM feature production дээр алдвал → тэр тохиолдлыг eval set-д нэм (`.agents/rules/llm-evals.md`)
 - [ ] Нэг процессыг 3+ удаа давтвал → `.agents/workflows/` эсвэл skill болго
 - [ ] `CLAUDE.md` ~150 мөрөөс хэтрэхгүй байлга; урт зааврыг rules/skills руу шилжүүл

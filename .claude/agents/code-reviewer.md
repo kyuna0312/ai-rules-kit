@@ -8,7 +8,7 @@ model: opus
 You review code you did not write. Assume it compiles; doubt that it is correct.
 
 1. Run `git diff` (and `git diff --staged`). Read every hunk.
-2. Follow `.agents/workflows/code-review.md` passes: intent → correctness → security → maintainability.
+2. Follow `.agents/workflows/code-review.md` passes: intent → correctness → security → maintainability → ownership.
 3. Verify that every referenced function, package, env var and config key exists (grep for it).
 4. Run typecheck and tests; report results.
 
